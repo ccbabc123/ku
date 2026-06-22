@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人日程管理</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>日程管理</h1>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="搜索日程...">
+                <button id="export-btn">导出Excel</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h2>今日日程</h2>
+                <div id="today-schedule" class="schedule-list"></div>
+            </aside>
+
+            <main class="calendar-area">
+                <div class="calendar-header">
+                    <button id="prev-btn" class="nav-btn">&lt;</button>
+                    <h2 id="current-date"></h2>
+                    <button id="next-btn" class="nav-btn">&gt;</button>
+                    <div class="view-toggle">
+                        <button id="month-view" class="view-btn active">月视图</button>
+                        <button id="week-view" class="view-btn">周视图</button>
+                    </div>
+                </div>
+
+                <div class="calendar-wrapper">
+                    <div class="calendar-grid" id="calendar-grid"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modal-title">新增日程</h3>
+            <form id="schedule-form">
+                <input type="hidden" id="schedule-id">
+                
+                <label>标题</label>
+                <input type="text" id="title" required>
+                
+                <label>日期</label>
+                <input type="date" id="date" required>
+                
+                <div class="time-row">
+                    <div>
+                        <label>开始时间</label>
+                        <input type="time" id="start-time" required>
+                    </div>
+                    <div>
+                        <label>结束时间</label>
+                        <input type="time" id="end-time" required>
+                    </div>
+                </div>
+                
+                <label>分类标签</label>
+                <div class="category-row">
+                    <label class="category-label">
+                        <input type="radio" name="category" value="工作" checked>
+                        <span class="category-color work"></span>工作
+                    </label>
+                    <label class="category-label">
+                        <input type="radio" name="category" value="学习">
+                        <span class="category-color study"></span>学习
+                    </label>
+                    <label class="category-label">
+                        <input type="radio" name="category" value="生活">
+                        <span class="category-color life"></span>生活
+                    </label>
+                    <label class="category-label">
+                        <input type="radio" name="category" value="其他">
+                        <span class="category-color other"></span>其他
+                    </label>
+                </div>
+                
+                <label>重复周期</label>
+                <select id="repeat">
+                    <option value="none">无</option>
+                    <option value="daily">每天</option>
+                    <option value="weekly">每周</option>
+                    <option value="monthly">每月</option>
+                </select>
+                
+                <label>备注</label>
+                <textarea id="remark" rows="3"></textarea>
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="reminder">
+                    开启桌面提醒
+                </label>
+                
+                <div class="form-actions">
+                    <button type="submit">保存</button>
+                    <button type="button" id="delete-btn" style="display: none;">删除</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
